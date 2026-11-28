@@ -1,13 +1,13 @@
-package com.javatechie.kafkademo;
+package com.javatechie.kafkademoproducer;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 @SpringBootApplication
-public class KafkaDemoApplication {
+public class KafkaDemoProducerApplication {
 
     static void main(String[] args) {
-        SpringApplication.run(KafkaDemoApplication.class, args);
+        SpringApplication.run(KafkaDemoProducerApplication.class, args);
     }
 
 }

@@ -1,7 +1,7 @@
 ## How to run it.
 
 1. Start a local Kafka broker (the official Apache Kafka image starts a single-node KRaft broker with the default configuration):
-This command break down is in Notes.md
+This command break down is in [Notes.md](Notes.md)
 
    ```bash
     docker network create kafka-net
@@ -41,6 +41,16 @@ This command break down is in Notes.md
    ```bash
    curl --location 'http://localhost:8080/api/v1/event/user'
    ```
+   
+   ```bash
+   curl --location 'http://localhost:8080/api/v1/event/publish' \
+   --header 'Content-Type: application/json' \
+   --data '{
+   "id": 10,
+   "message": "Hello"
+   }'
+   ```
+   
 4. Stop Containers:
 
    ```bash
