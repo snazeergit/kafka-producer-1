@@ -11,18 +11,6 @@ public class EventProducerService {
     @Autowired
     private KafkaTemplate<String, Object> kafkaTemplate;
 
-    public void publishMsg(String msg) {
-        kafkaTemplate.send("msg-topic", msg).whenComplete((result, error) -> {
-            if (error != null) {
-                System.err.println("Failed to publish msg: " + error.getMessage());
-                return;
-            }
-            System.out.println("Published msg: topic=" + result.getRecordMetadata().topic() +
-                    ", partition=" + result.getRecordMetadata().partition() +
-                    ", offset=" + result.getRecordMetadata().offset());
-        });
-    }
-
     public void publishEvent(Event event) {
         kafkaTemplate.send("event-topic", event).whenComplete((result, error) -> {
             if (error != null) {

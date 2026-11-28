@@ -13,14 +13,6 @@ public class EventController {
     @Autowired
     private EventProducerService eventProducerService;
 
-    @GetMapping("/{msg}")
-    public ResponseEntity<String> publishMessage(@PathVariable String msg) {
-        for (int i = 1; i <= 10000; i++) {
-            eventProducerService.publishMsg(msg + "_" + i);
-        }
-        return ResponseEntity.ok("Message published successfully");
-    }
-
     @PostMapping("/publish")
     public ResponseEntity<String> publishEvent(@RequestBody Event event) {
         String message = event.getMessage();
