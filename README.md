@@ -39,10 +39,6 @@ This command break down is in [Notes.md](Notes.md)
 3. Publish an order:
 
    ```bash
-   curl --location 'http://localhost:8080/api/v1/event/user'
-   ```
-   
-   ```bash
    curl --location 'http://localhost:8080/api/v1/event/publish' \
    --header 'Content-Type: application/json' \
    --data '{
